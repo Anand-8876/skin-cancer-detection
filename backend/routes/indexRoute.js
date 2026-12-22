@@ -6,6 +6,10 @@ const router = express.Router();
 const logRequest = require("../middlewares/logger");
 const authenticateUser = require("../middlewares/auth");
 const multer  = require('multer')
+const fs = require('fs')
+
+// multer does not create the folder itself, and uploads/ is not in git
+fs.mkdirSync('./uploads', { recursive: true })
 
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {

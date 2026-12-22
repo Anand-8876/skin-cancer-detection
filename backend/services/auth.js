@@ -1,5 +1,9 @@
 const jwt = require("jsonwebtoken");
-const SECRET_KEY = "4EC555C92F4AF519F1215D6B598C6";
+// Signing key for login tokens. Set JWT_SECRET in production; the fallback is for local development only.
+const SECRET_KEY = process.env.JWT_SECRET || "dev-only-secret-change-me";
+if (!process.env.JWT_SECRET) {
+    console.warn("JWT_SECRET is not set: using an insecure development key.");
+}
 
 
 function generateJwtToken(user) {

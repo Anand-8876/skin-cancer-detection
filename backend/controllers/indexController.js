@@ -7,7 +7,7 @@ const axios = require("axios");
 const fs = require("fs");
 const { uuid } = require('uuidv4');
 
-const FLASK_SERVER_ENDPOINT = "http://localhost:5000/predict";
+const FLASK_SERVER_ENDPOINT = process.env.FLASK_PREDICT_URL || "http://localhost:5000/predict";
 
 async function handleSignUp(req, res) {
     if (!req.body.name || !req.body.email || !req.body.password)

@@ -1,5 +1,5 @@
 const express = require("express");
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 const cors = require("cors");
 const indexRouter = require("./routes/indexRoute")
 const connectToMongoDB = require("./dbConnection");
@@ -7,7 +7,7 @@ const cookieParser = require("cookie-parser");
 
 const app = express();
 
-const DB_URL = 'mongodb://localhost:27017/skin-cancer-detection';
+const DB_URL = process.env.MONGODB_URI || 'mongodb://localhost:27017/skin-cancer-detection';
 
 connectToMongoDB(DB_URL)
     .then(() => console.log("Successfully connected to MongoDB"))
